@@ -1,0 +1,48 @@
+/* Decorative background for the main header */
+.headerBackground {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gradientBlob {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  left: -100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 157, 0, 0.45), transparent 55%);
+  filter: blur(70px);
+}
+
+.glowRing {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  top: 20%;
+  right: -120px;
+  border-radius: 50%;
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  box-shadow: 0 0 120px rgba(59, 130, 246, 0.2);
+}
+
+.accentShape {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  bottom: -80px;
+  left: 20%;
+  border-radius: 32px;
+  background: rgba(16, 185, 129, 0.24);
+  transform: rotate(24deg);
+  filter: blur(18px);
+}
+
+@media (max-width: 768px) {
+  .headerBackground {
+    display: none;
+  }
+}

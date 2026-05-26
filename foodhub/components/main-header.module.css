@@ -1,0 +1,190 @@
+/* Header styles for components/header.tsx (CSS Module - camelCase classes) */
+
+/* Design Tokens for easy customization */
+.headerContainer {
+  --bg-black: #0d0d0d;
+  --bg-card: #1a1a1a;
+  --orange-primary: #ff5500;
+  --orange-light: #ff7733;
+  --text-main: #ffffff;
+  --text-muted: #a0a0a0;
+  --border-color: #262626;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  background: var(--bg-black);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(8px); /* Subtle premium glass effect if overlaying */
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.02);
+}
+
+.logoImage {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+  /* Filter shortcut if your logo is black/white and needs to pop in dark mode */
+  filter: drop-shadow(0px 2px 8px rgba(255, 85, 0, 0.2)); 
+}
+
+.logoText {
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+  background: linear-gradient(45deg, var(--text-main) 60%, var(--orange-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav {
+  display: block;
+}
+
+.navList {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.navItem {
+  position: relative;
+}
+
+.navItem > a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.75rem;
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.navItem:hover > a {
+  color: var(--orange-primary);
+}
+
+/* Beautiful Dropdown Submenu */
+.submenu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  min-width: 200px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--orange-primary); /* Bold orange accent line */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  padding: 0.5rem 0;
+  list-style: none;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 40;
+}
+
+/* Pseudo-element to bridge the hover gap so the menu doesn't disappear */
+.submenu::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+}
+
+.navItem:hover .submenu,
+.navItem:focus-within .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.submenu li a {
+  display: block;
+  padding: 0.75rem 1.2rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.submenu li a:hover {
+  background: rgba(255, 85, 0, 0.08); /* Subtle orange tint background */
+  color: var(--orange-light);
+  padding-left: 1.5rem; /* Sophisticated nudge effect */
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .headerContainer {
+    padding: 1rem 1.25rem;
+  }
+
+  .navList {
+    gap: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--bg-card);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: none; /* Toggle this via JavaScript/state in your component if needed */
+  }
+
+  .submenu {
+    position: static;
+    transform: none !important;
+    visibility: visible;
+    opacity: 1;
+    box-shadow: none;
+    background: transparent;
+    border: none;
+    padding: 0 0 0 1rem;
+    margin-top: 0.5rem;
+  }
+  
+  .submenu li a {
+    padding: 0.5rem 0;
+  }
+  
+  .submenu li a:hover {
+    padding-left: 0.5rem;
+  }
+}
+
+/* Accessible focus states matching the orange theme */
+.navItem a:focus,
+.submenu a:focus {
+  outline: 2px solid var(--orange-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
